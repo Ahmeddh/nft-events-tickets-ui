@@ -1,0 +1,369 @@
+[
+    {
+        "type": "constructor",
+        "payable": false,
+        "inputs": [
+            { "type": "uint256[]", "name": "_prices" },
+            { "type": "uint256[]", "name": "_supplies" },
+            { "type": "string", "name": "_tokenURI" }
+        ]
+    },
+    { "type": "error", "name": "NftEventTickets__ContractHasNoBalance", "inputs": [] },
+    { "type": "error", "name": "NftEventTickets__InvalidConstructorArguments", "inputs": [] },
+    {
+        "type": "error",
+        "name": "NftEventTickets__InvalidMintArguments",
+        "inputs": [
+            { "type": "uint256", "name": "tokenIdsLength" },
+            { "type": "uint256", "name": "amountsLength" }
+        ]
+    },
+    {
+        "type": "error",
+        "name": "NftEventTickets__InvalidMintSupply",
+        "inputs": [
+            { "type": "uint256", "name": "availableSupply" },
+            { "type": "uint256", "name": "amount" }
+        ]
+    },
+    { "type": "error", "name": "NftEventTickets__TokenIdDontExist", "inputs": [] },
+    {
+        "type": "error",
+        "name": "NftEventTickets__ValueIsNotSufficient",
+        "inputs": [
+            { "type": "uint256", "name": "totalCost" },
+            { "type": "uint256", "name": "amountSent" }
+        ]
+    },
+    { "type": "error", "name": "NftEventTickets__WithdrawFailed", "inputs": [] },
+    {
+        "type": "event",
+        "anonymous": false,
+        "name": "ApprovalForAll",
+        "inputs": [
+            { "type": "address", "name": "account", "indexed": true },
+            { "type": "address", "name": "operator", "indexed": true },
+            { "type": "bool", "name": "approved", "indexed": false }
+        ]
+    },
+    {
+        "type": "event",
+        "anonymous": false,
+        "name": "EventCreated",
+        "inputs": [
+            { "type": "uint256[]", "name": "price", "indexed": true },
+            { "type": "uint256[]", "name": "supplies", "indexed": true },
+            { "type": "string", "name": "tokenUri", "indexed": false },
+            { "type": "uint256", "name": "tokenIdCount", "indexed": true }
+        ]
+    },
+    {
+        "type": "event",
+        "anonymous": false,
+        "name": "OwnershipTransferred",
+        "inputs": [
+            { "type": "address", "name": "previousOwner", "indexed": true },
+            { "type": "address", "name": "newOwner", "indexed": true }
+        ]
+    },
+    {
+        "type": "event",
+        "anonymous": false,
+        "name": "Paused",
+        "inputs": [{ "type": "address", "name": "account", "indexed": false }]
+    },
+    {
+        "type": "event",
+        "anonymous": false,
+        "name": "TransferBatch",
+        "inputs": [
+            { "type": "address", "name": "operator", "indexed": true },
+            { "type": "address", "name": "from", "indexed": true },
+            { "type": "address", "name": "to", "indexed": true },
+            { "type": "uint256[]", "name": "ids", "indexed": false },
+            { "type": "uint256[]", "name": "values", "indexed": false }
+        ]
+    },
+    {
+        "type": "event",
+        "anonymous": false,
+        "name": "TransferSingle",
+        "inputs": [
+            { "type": "address", "name": "operator", "indexed": true },
+            { "type": "address", "name": "from", "indexed": true },
+            { "type": "address", "name": "to", "indexed": true },
+            { "type": "uint256", "name": "id", "indexed": false },
+            { "type": "uint256", "name": "value", "indexed": false }
+        ]
+    },
+    {
+        "type": "event",
+        "anonymous": false,
+        "name": "URI",
+        "inputs": [
+            { "type": "string", "name": "value", "indexed": false },
+            { "type": "uint256", "name": "id", "indexed": true }
+        ]
+    },
+    {
+        "type": "event",
+        "anonymous": false,
+        "name": "Unpaused",
+        "inputs": [{ "type": "address", "name": "account", "indexed": false }]
+    },
+    {
+        "type": "function",
+        "name": "balanceOf",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [
+            { "type": "address", "name": "account" },
+            { "type": "uint256", "name": "id" }
+        ],
+        "outputs": [{ "type": "uint256" }]
+    },
+    {
+        "type": "function",
+        "name": "balanceOfBatch",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [
+            { "type": "address[]", "name": "accounts" },
+            { "type": "uint256[]", "name": "ids" }
+        ],
+        "outputs": [{ "type": "uint256[]" }]
+    },
+    {
+        "type": "function",
+        "name": "exists",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [{ "type": "uint256", "name": "id" }],
+        "outputs": [{ "type": "bool" }]
+    },
+    {
+        "type": "function",
+        "name": "getPrice",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [{ "type": "uint256", "name": "tokenId" }],
+        "outputs": [{ "type": "uint256" }]
+    },
+    {
+        "type": "function",
+        "name": "getTokenIdCount",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [],
+        "outputs": [{ "type": "uint256" }]
+    },
+    {
+        "type": "function",
+        "name": "getTotalSupply",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [{ "type": "uint256", "name": "tokenId" }],
+        "outputs": [{ "type": "uint256" }]
+    },
+    {
+        "type": "function",
+        "name": "isApprovedForAll",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [
+            { "type": "address", "name": "account" },
+            { "type": "address", "name": "operator" }
+        ],
+        "outputs": [{ "type": "bool" }]
+    },
+    {
+        "type": "function",
+        "name": "mint",
+        "constant": false,
+        "stateMutability": "payable",
+        "payable": true,
+        "gas": 29000000,
+        "inputs": [
+            { "type": "uint256", "name": "tokenId" },
+            { "type": "uint256", "name": "amount" }
+        ],
+        "outputs": []
+    },
+    {
+        "type": "function",
+        "name": "mintBatch",
+        "constant": false,
+        "stateMutability": "payable",
+        "payable": true,
+        "gas": 29000000,
+        "inputs": [
+            { "type": "uint256[]", "name": "ticketTypeIds" },
+            { "type": "uint256[]", "name": "amounts" }
+        ],
+        "outputs": []
+    },
+    {
+        "type": "function",
+        "name": "owner",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [],
+        "outputs": [{ "type": "address" }]
+    },
+    {
+        "type": "function",
+        "name": "paused",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [],
+        "outputs": [{ "type": "bool" }]
+    },
+    {
+        "type": "function",
+        "name": "prices",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [{ "type": "uint256" }],
+        "outputs": [{ "type": "uint256" }]
+    },
+    {
+        "type": "function",
+        "name": "renounceOwnership",
+        "constant": false,
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [],
+        "outputs": []
+    },
+    {
+        "type": "function",
+        "name": "s_tokenIdCount",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [],
+        "outputs": [{ "type": "uint256" }]
+    },
+    {
+        "type": "function",
+        "name": "safeBatchTransferFrom",
+        "constant": false,
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [
+            { "type": "address", "name": "from" },
+            { "type": "address", "name": "to" },
+            { "type": "uint256[]", "name": "ids" },
+            { "type": "uint256[]", "name": "amounts" },
+            { "type": "bytes", "name": "data" }
+        ],
+        "outputs": []
+    },
+    {
+        "type": "function",
+        "name": "safeTransferFrom",
+        "constant": false,
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [
+            { "type": "address", "name": "from" },
+            { "type": "address", "name": "to" },
+            { "type": "uint256", "name": "id" },
+            { "type": "uint256", "name": "amount" },
+            { "type": "bytes", "name": "data" }
+        ],
+        "outputs": []
+    },
+    {
+        "type": "function",
+        "name": "setApprovalForAll",
+        "constant": false,
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [
+            { "type": "address", "name": "operator" },
+            { "type": "bool", "name": "approved" }
+        ],
+        "outputs": []
+    },
+    {
+        "type": "function",
+        "name": "supplies",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [{ "type": "uint256" }],
+        "outputs": [{ "type": "uint256" }]
+    },
+    {
+        "type": "function",
+        "name": "supportsInterface",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [{ "type": "bytes4", "name": "interfaceId" }],
+        "outputs": [{ "type": "bool" }]
+    },
+    {
+        "type": "function",
+        "name": "totalSupply",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [{ "type": "uint256", "name": "id" }],
+        "outputs": [{ "type": "uint256" }]
+    },
+    {
+        "type": "function",
+        "name": "transferOwnership",
+        "constant": false,
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [{ "type": "address", "name": "newOwner" }],
+        "outputs": []
+    },
+    {
+        "type": "function",
+        "name": "uri",
+        "constant": true,
+        "stateMutability": "pure",
+        "payable": false,
+        "gas": 29000000,
+        "inputs": [{ "type": "uint256", "name": "_tokenid" }],
+        "outputs": [{ "type": "string" }]
+    },
+    {
+        "type": "function",
+        "name": "withdraw",
+        "constant": false,
+        "stateMutability": "payable",
+        "payable": true,
+        "gas": 29000000,
+        "inputs": [],
+        "outputs": []
+    }
+]
